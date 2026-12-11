@@ -4,6 +4,9 @@ Changelog
 2.1.1 - Unreleased
 ------------------
 
+- Drop support for Python 3.7, because the available required packages have different behavior.
+  [fschulze]
+
 - Drop last use of ``pkg_resources``.
   [fschulze]
 

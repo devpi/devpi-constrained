@@ -10,16 +10,16 @@ jobs:
     strategy:
       matrix:
         include:
-          - python-version: "3.7"
+          - python-version: "3.8"
             os: "ubuntu-22.04"
-            tox-envs: "py37-server610"
-          - python-version: "3.7"
+            tox-envs: "py38-server610"
+          - python-version: "3.8"
             os: "ubuntu-22.04"
-            tox-envs: "py37"
+            tox-envs: "py38"
           - python-version: "3.14"
             os: "ubuntu-latest"
             tox-envs: "py314"
-          - python-version: "pypy-3.7"
+          - python-version: "pypy-3.8"
             os: "ubuntu-latest"
             tox-envs: "pypy3"
 
@@ -56,16 +56,16 @@ jobs:
     strategy:
       matrix:
         include:
-          - python-version: "3.7"
+          - python-version: "3.8"
             os: "ubuntu-22.04"
-            tox-envs: "py37-server610"
-          - python-version: "3.7"
+            tox-envs: "py38-server610"
+          - python-version: "3.8"
             os: "ubuntu-22.04"
-            tox-envs: "py37"
+            tox-envs: "py38"
           - python-version: "3.14"
             os: "ubuntu-latest"
             tox-envs: "py314"
-          - python-version: "pypy-3.7"
+          - python-version: "pypy-3.8"
             os: "ubuntu-latest"
             tox-envs: "pypy3"
 
