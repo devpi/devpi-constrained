@@ -12,7 +12,6 @@ exclude = [
 [tool.ruff.lint.extend-per-file-ignores]
 "src/devpi_constrained/main.py" = [
     "ARG002", # maybe cleanup later - unused method argument
-    "B904", # maybe cleanup later
     "BLE001", # cleanup later
     "I001", # maybe cleanup later - import block unsorted
     "PLW2901", # maybe cleanup later

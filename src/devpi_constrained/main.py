@@ -4,7 +4,6 @@ from devpi_common.validation import normalize_name
 from packaging_legacy.version import LegacyVersion
 from packaging_legacy.version import parse as parse_version
 from pluggy import HookimplMarker
-import pkg_resources
 
 
 server_hookimpl = HookimplMarker("devpiserver")
@@ -20,14 +19,11 @@ def parse_constraints(constraints):
         if constraint == '*':
             result.constrain_all = True
             continue
-        try:
-            constraint = parse_requirement(constraint)
-        except pkg_resources.RequirementParseError as e:
-            raise pkg_resources.RequirementParseError(
-                "%s for %r" % (e, constraint))
-        if constraint.project_name in result:
-            raise ValueError("Constraint for '%s' already exists." % constraint.project_name)
-        result[constraint.project_name] = constraint.specifier
+        req = parse_requirement(constraint)
+        if req.project_name in result:
+            msg = f"Constraint for '{req.project_name}' already exists."
+            raise ValueError(msg)
+        result[req.project_name] = req.specifier
     return result
 
 
@@ -94,7 +90,7 @@ class ConstrainedStage(object):
             else:
                 yield parsed_version in version_filter
 
-    def get_simple_links_filter_iter(self, project, links):  # noqa: PLR0912
+    def get_simple_links_filter_iter(self, project, links):
         constraints = self.constraints
         version_filter = constraints.get(project)
         if version_filter is None:

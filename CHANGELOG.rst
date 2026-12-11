@@ -4,6 +4,9 @@ Changelog
 2.1.1 - Unreleased
 ------------------
 
+- Drop last use of ``pkg_resources``.
+  [fschulze]
+
 - Fix #14: correct version filtering for packages with un-normalized names.
   [cu-mnapier]
 
